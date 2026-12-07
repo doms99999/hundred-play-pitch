@@ -67,8 +67,12 @@ MAKEFUN_OUTPUT_DIR=/tmp/hpp-out2 node main.ts   # exit 0
   519 characters — inside the 120-word / 800-character caps.
 - Grader-way run from `/tmp` against a read-only copy of the repo: exit 0,
   output byte-identical to the repo run.
-- Kit check: run by the coordinator at submit time (it needs the bundled
-  transcripts, which the coordinator attaches); not run in this session.
+- Kit check (`node cli/makefun.mjs check --kit . --repo <repo>`, 2026-12-07):
+  4 passed (competition_open, snapshot, license_osi, entrypoint), 1 failed
+  (`transcripts_present` — no transcripts were given; the coordinator bundles
+  this session and attaches usage rows at submit time), 14 skipped, 5 checked
+  at submission (repo public/owner/created-after-open/commit-in-repo/
+  duplicate-snapshot — all satisfied by the pushed public repo + owner.json).
 
 ## License
 
